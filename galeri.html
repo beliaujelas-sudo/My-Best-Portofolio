@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Visual — Kamrillah. S</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-galeri">
+
+  <!-- ================= NAVBAR MENGAMBANG ================= -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="index.html#beranda" class="nav-brand">
+        <span class="nav-logo-circle">
+          <!-- [GAMBAR 1] Masukkan Logo Pribadi Anda di: assets/img/logo-kamrillah.png -->
+          <img
+            src="assets/img/logo-kamrillah.png"
+            alt="Logo Kamrillah. S"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="img-fallback-logo" style="display:none;">AA</span>
+        </span>
+        <span class="nav-brand-name">Kamrillah. S</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html#profil" class="nav-link">Profil</a></li>
+        <li><a href="index.html#tentang" class="nav-link">Tentang</a></li>
+        <li><a href="index.html#pendidikan" class="nav-link">Pendidikan</a></li>
+        <li><a href="index.html#karya" class="nav-link active">Karya</a></li>
+        <li><a href="index.html#kontak" class="nav-cta">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="galeri-detail-main">
+    <div class="container">
+      <div class="galeri-detail-top">
+        <a href="index.html#karya" class="btn-back">
+          <span>&larr;</span> Kembali ke Galeri Visual
+        </a>
+
+        <div class="galeri-category-tabs" id="categoryTabs" aria-label="Pilih Kategori Foto">
+          <a href="galeri.html?kategori=astrophotography" data-cat="astrophotography">Astrophotography</a>
+          <a href="galeri.html?kategori=nature" data-cat="nature">Nature</a>
+          <a href="galeri.html?kategori=street" data-cat="street">Street</a>
+          <a href="galeri.html?kategori=bw" data-cat="bw">B&amp;W</a>
+          <a href="galeri.html?kategori=random" data-cat="random">Random</a>
+        </div>
+      </div>
+
+      <header class="galeri-detail-header">
+        <div class="section-header-inline">
+          <span class="triangle-back-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#B2C2D2"><path d="M18 4L6 12l12 8z"/></svg>
+          </span>
+          <h1 class="section-heading-md" id="galeriTitle">Memuat Kategori...</h1>
+        </div>
+        <p class="galeri-detail-subtitle" id="galeriSubtitle"></p>
+      </header>
+
+      <!-- Grid Foto Dinamis (Diisi otomatis dari js/galeri-data.js) -->
+      <section class="galeri-photos-grid" id="galeriPhotosGrid" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal untuk melihat foto ukuran penuh -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/galeri-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
