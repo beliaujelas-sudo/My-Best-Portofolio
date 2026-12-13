@@ -22,6 +22,12 @@ const GALERI_DATA = {
         judul: "Milky Way di Langit Kolaka",
         keterangan: "Long exposure smartphone — Astrophotography"
       }
+
+      ,{
+        src: "assets/img/galeri/astro/A-1.jpg",
+        judul: "Milky Way di Langit Gu Timur",
+        keterangan: "Long exposure smartphone — Astrophotography"
+      }
       // Tambahkan foto Astrophotography baru di sini:
       // ,{
       //   src: "assets/img/galeri/astro/foto-2.jpg",
@@ -61,6 +67,12 @@ const GALERI_DATA = {
         judul: "Senja di Sudut Jalan",
         keterangan: "Panning shot — Street Photography"
       }
+
+      ,{
+        src: "assets/img/galeri/street/S-1.jpg",
+        judul: "Rutinitas yang Terlewatkan",
+        keterangan: "Panning shot — Street Photography"
+      }
       // Tambahkan foto Street Photography baru di sini
     ]
   },
@@ -72,6 +84,12 @@ const GALERI_DATA = {
     fotos: [
       {
         src: "assets/img/galeri/cover-bw.jpg",
+        judul: "Genggaman dalam Monokrom",
+        keterangan: "Black & White — Mobile Photography"
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-1.jpg",
         judul: "Genggaman dalam Monokrom",
         keterangan: "Black & White — Mobile Photography"
       }
@@ -88,6 +106,12 @@ const GALERI_DATA = {
         src: "assets/img/galeri/cover-random.jpg",
         judul: "Detail Iris & Cahaya",
         keterangan: "Macro / Close-up — Smartphone"
+      }
+
+      ,{
+        src: "assets/img/galeri/random/R-1.jpg",
+        judul: "Terjebak Hujan",
+        keterangan: "Wide — Smartphone"
       }
       // Tambahkan foto Random Photography baru di sini
     ]
