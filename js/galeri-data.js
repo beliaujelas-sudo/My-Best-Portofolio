@@ -42,7 +42,7 @@ const GALERI_DATA = {
         keterangan: "Natural light — Mobile Photography"
       }
 
-      {
+      ,{
         src: "assets/img/galeri/nature/N-1.jpg",
         judul: "Pemandangan di Tepi Pantai",
         keterangan: "Natural Place — Mobile Photography"
