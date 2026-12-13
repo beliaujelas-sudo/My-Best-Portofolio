@@ -1164,3 +1164,255 @@ a {
   object-fit: contain;
   filter: invert(1);
 }
+
+
+/* === 1. KUNCI SCROLL SAAT INTRO === */
+body.intro-locked { overflow: hidden; }
+
+/* === 2. KURSOR BULATAN GRADASI (KHUSUS LAPTOP/DESKTOP) === */
+.cursor-follower { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) {
+  .cursor-follower {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9500;
+    /* Menyala terang di tengah, lalu langsung memudar halus ke transparan di luar */
+    background: radial-gradient(
+      circle,
+      rgba(203, 224, 245, 0.55) 0%,
+      rgba(104, 153, 200, 0.25) 30%,
+      rgba(26, 58, 90, 0.08) 55%,
+      transparent 72%
+    );
+    mix-blend-mode: screen;
+    transform: translate3d(-999px, -999px, 0);
+    transition: width 0.2s ease, height 0.2s ease;
+  }
+
+  .cursor-follower.is-hovering {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* === 3. LOADING & WELCOME SCREEN === */
+.intro-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background-color: var(--bg-dark);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+.intro-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-screen { z-index: 9020; }
+.loading-box { width: min(420px, 85vw); text-align: center; }
+.loading-brand-reveal {
+  opacity: 0; transform: translateY(16px) scale(0.95);
+  animation: loadingFadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+.loading-logo { width: 96px; margin: 0 auto 14px; object-fit: contain; }
+.loading-text { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; color: #fff; margin-bottom: 20px; }
+.loading-bar-track { width: 100%; height: 7px; background: rgba(255,255,255,0.12); border-radius: 9999px; overflow: hidden; }
+.loading-bar-fill {
+  width: 0%; height: 100%; background: #fff; border-radius: 9999px;
+  animation: fillProgress 2.4s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+@keyframes loadingFadeUp { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes fillProgress { 0% { width: 0%; } 45% { width: 52%; } 100% { width: 100%; } }
+
+.welcome-screen { z-index: 9010; }
+.welcome-star-tr { top: 18%; right: 14%; }
+.welcome-star-bl { bottom: 16%; left: 14%; }
+.welcome-content {
+  text-align: center; display: inline-flex; flex-direction: column;
+  opacity: 0; transform: scale(0.96); transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.welcome-screen.is-active .welcome-content { opacity: 1; transform: scale(1); }
+.welcome-top { align-self: flex-start; font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 700; color: #fff; margin-bottom: -4px; }
+.welcome-giant {
+  font-family: var(--font-display); font-size: clamp(3.8rem, 12vw, 9.5rem); line-height: 0.95;
+  background: linear-gradient(90deg, #CBD5E1 0%, #7C93AA 55%, #2B4B6B 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+.welcome-bottom { align-self: flex-end; font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 700; color: #fff; margin-top: 6px; }
+
+/* === 4. GARIS PUTIH DI BAWAH TEKS NAVBAR AKTIF === */
+.nav-link { position: relative; display: inline-block; padding: 4px 0; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+  height: 2.5px; background: #fff; border-radius: 2px;
+  transform: scaleX(0); transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link.active::after { transform: scaleX(1); }
+
+/* === 5. TENTANG SAYA BERBINGKAI & ID CARD === */
+.tentang-frame {
+  border: 2.5px solid #fff; border-radius: 22px; padding: 48px 44px;
+  background: rgba(10, 19, 32, 0.92);
+}
+.tentang-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 36px; align-items: stretch; }
+.idcard-stage {
+  position: relative; min-height: 440px; display: flex; justify-content: center;
+  margin-top: -48px; user-select: none; touch-action: none;
+}
+.lanyard-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+  /* Memotong ujung atas tali agar selalu rata dengan bingkai atas saat miring */
+  clip-path: inset(0 -500px -500px -500px);
+}
+.idcard-draggable { position: relative; z-index: 2; margin-top: 120px; cursor: grab; transform-origin: top center; }
+.idcard-draggable:active { cursor: grabbing; }
+.idcard-clasp { position: relative; width: 34px; height: 44px; margin: 0 auto -12px; z-index: 3; pointer-events: none; }
+.clasp-loop { width: 30px; height: 16px; margin: 0 auto; border: 3.5px solid #D1D5DB; border-radius: 8px 8px 12px 12px; background: linear-gradient(135deg, #F3F4F6, #9CA3AF); }
+.clasp-ring { width: 10px; height: 10px; margin: -2px auto 0; border: 3px solid #9CA3AF; border-radius: 50%; background: var(--bg-dark); }
+.clasp-hook { width: 12px; height: 22px; margin: -3px auto 0; border: 3.5px solid #E5E7EB; border-radius: 6px; }
+.idcard-holder { width: 220px; background: #E8ECEF; border-radius: 16px; padding: 26px 14px 16px; box-shadow: 0 22px 44px rgba(0,0,0,0.55); position: relative; }
+.idcard-slot-hole { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 44px; height: 10px; background: var(--bg-dark); border-radius: 9999px; }
+.idcard-window { width: 100%; aspect-ratio: 3 / 4.2; border-radius: 10px; overflow: hidden; background: #142438; }
+.idcard-window img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* === 6. RIWAYAT PENDIDIKAN V2 (GARIS MENULIS) === */
+.edu-timeline-v2 { position: relative; margin-top: 56px; display: flex; flex-direction: column; gap: 56px; padding: 20px 0; }
+.edu-center-track { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 4px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+.edu-center-line { width: 100%; height: 0%; background: #fff; border-radius: 4px; transition: height 0.08s linear; }
+.edu-row-v2 { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; gap: 28px; position: relative; z-index: 2; }
+.edu-node {
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 5px var(--bg-dark);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.edu-node.is-reached {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.edu-card-v2 {
+  background: rgba(10,19,32,0.95); border: 2px solid var(--steel-blue); border-radius: 16px;
+  padding: 24px 26px; color: #fff; cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.edu-card-v2:hover { transform: scale(1.03); box-shadow: 0 18px 36px rgba(0,0,0,0.45); }
+.edu-card-v2:active { transform: scale(1.05); }
+.edu-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.edu-inst-logo { width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.edu-inst-logo img { width: 100%; height: 100%; object-fit: contain; }
+.edu-school-v2 { font-size: 1.2rem; font-weight: 700; color: #fff; line-height: 1.3; }
+.edu-major-v2 { font-size: 0.96rem; color: var(--text-light); margin-bottom: 6px; }
+.edu-year-v2 { font-size: 0.85rem; color: var(--text-muted); }
+
+/* === 7. KONTAK V2 (GELAP BERBINGKAI PUTIH) === */
+.kontak-card-v2 {
+  background: rgba(10, 19, 32, 0.9); color: #fff; border: 2px solid #fff;
+  border-radius: 20px; padding: 36px 40px; display: flex; flex-direction: column; gap: 26px;
+}
+.kontak-card-v2 .kontak-icon { color: #fff; }
+
+@media (max-width: 900px) {
+  .tentang-grid, .edu-row-v2, .edu-row-v2--reverse { grid-template-columns: 1fr; }
+  .tentang-frame { padding: 36px 24px; }
+  .idcard-stage { margin-top: 16px; min-height: 400px; }
+  .edu-center-track, .edu-node { display: none; }
+}
+
+
+/* === ANIMASI MASUK HERO SETELAH WELCOME SCREEN === */
+.navbar-wrapper,
+.hero-giant-text,
+.hero-portrait-wrap,
+.hero-caption-top,
+.hero-caption-bottom,
+.section-hero .marquee-band {
+  opacity: 0;
+}
+
+.navbar-wrapper {
+  transform: translateY(-24px);
+  transition: opacity 0.7s ease 0.1s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.hero-giant-text {
+  transform: scale(0.94);
+  transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.hero-portrait-wrap {
+  /* Tetap pertahankan translateX(-50%) agar posisi foto selalu di tengah */
+  transform: translateX(-50%) translateY(42px);
+  transition: opacity 0.85s ease 0.35s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.hero-caption-top,
+.hero-caption-bottom {
+  transform: translateY(18px);
+  transition: opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s;
+}
+
+.section-hero .marquee-band {
+  transform: translateY(28px);
+  transition: opacity 0.8s ease 0.55s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+
+/* Saat class hero-ready aktif, semua elemen Hero masuk berurutan */
+body.hero-ready .navbar-wrapper,
+body.hero-ready .hero-giant-text,
+body.hero-ready .hero-caption-top,
+body.hero-ready .hero-caption-bottom,
+body.hero-ready .section-hero .marquee-band {
+  opacity: 1;
+  transform: none;
+}
+
+body.hero-ready .hero-portrait-wrap {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.photo-item.reveal.is-visible:hover {
+  transform: scale(1.03);
+  border-color: var(--white);
+}
+
+/* Transisi halus saat masuk & pindah kategori di galeri.html */
+.galeri-detail-main {
+  animation: galeriFadeIn 0.55s ease forwards;
+}
+
+@keyframes galeriFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.photo-item.reveal {
+  opacity: 0;
+  transform: translateY(36px) scale(0.97);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.photo-item.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}

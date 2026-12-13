@@ -9,7 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+
+<body class="intro-locked">
+<!-- Kursor Bulatan Gradasi (Khusus Laptop/Desktop) -->
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <!-- 1. LOADING SCREEN -->
+  <div class="intro-overlay loading-screen" id="loadingScreen" aria-live="polite">
+    <div class="loading-box">
+      <div class="loading-brand-reveal">
+        <img src="assets/img/logo-kamrillah.png" alt="Logo Kamrillah. S" class="loading-logo" />
+        <p class="loading-text">PORTFOLIO LOADING</p>
+      </div>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loadingBarFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. WELCOME SCREEN -->
+  <div class="intro-overlay welcome-screen" id="welcomeScreen" aria-hidden="true">
+    <span class="sparkle-asterisk welcome-star-tr" aria-hidden="true"></span>
+    <span class="sparkle-asterisk welcome-star-bl" aria-hidden="true"></span>
+    <div class="welcome-content">
+      <p class="welcome-top">Welcome To</p>
+      <h2 class="welcome-giant">MY PORTOFOLIO</h2>
+      <p class="welcome-bottom">Website</p>
+    </div>
+  </div>
 
   <!-- ================= NAVBAR MENGAMBANG ================= -->
   <header class="navbar-wrapper">
@@ -189,59 +216,84 @@
     <!-- ================= 3. TENTANG SAYA ================= -->
     <section id="tentang" class="section-tentang">
       <div class="container tentang-inner reveal">
-        <div class="editor-badge">
-          <span class="anchor tl"></span>
-          <span class="anchor tr"></span>
-          <span class="anchor bl"></span>
-          <span class="anchor br"></span>
-          Kilas Balik
-        </div>
-
-        <h2 class="section-heading-lg">Tentang Saya</h2>
-
-        <div class="tentang-paragraphs">
-          <p>
-            Perkenalkan, nama saya Kamrillah. S. Kalian bisa memanggilku Aril atau Beliau. Saat ini saya
-            sedang menempuh studi di Program Studi Pendidikan Matematika, Universitas Sembilanbelas
-            November Kolaka. Di luar rutinitas akademis, saya adalah seorang pecinta fotografi dan
-            videografi yang mengandalkan smartphone sebagai medium utama berkarya.
-          </p>
-          <p>
-            Bagi saya, keindahan visual tidak selalu menuntut peralatan yang rumit. Melalui lensa sederhana,
-            saya belajar menangkap momen sehari-hari, menonjolkan detail yang sering terlewatkan, dan
-            merangkai cerita visual yang jujur. Keterbatasan alat justru menjadi ruang eksplorasi untuk
-            memaksimalkan kreativitas.
-          </p>
-          <p>
-            Melalui karya-karya visual yang saya hasilkan, saya berusaha menangkap cerita sederhana yang
-            sering terlewatkan oleh banyak orang.
-          </p>
-        </div>
-      </div>
-
-      <!-- Pita 3: Bergerak dari kanan ke kiri -->
-      <div class="marquee-band marquee-band--left" aria-hidden="true">
-        <div class="marquee-backdrop"></div>
-        <div class="marquee-strip">
-          <div class="marquee-track">
-            <div class="marquee-content">
-              <span>Math Education Student</span><span class="flower-icon"></span>
-              <span>Mobile Photography</span><span class="flower-icon"></span>
-              <span>Mobile Videography</span><span class="flower-icon"></span>
-              <span>Visual Storyteller</span><span class="flower-icon"></span>
-              <span>Hobby</span><span class="flower-icon"></span>
+        <div class="container">
+        <div class="tentang-frame reveal" id="tentangFrame">
+          <div class="tentang-grid">
+            <div class="tentang-left">
+              <div class="editor-badge">
+                <span class="anchor tl"></span><span class="anchor tr"></span>
+                <span class="anchor bl"></span><span class="anchor br"></span>
+                Kilas Balik
+              </div>
+              <h2 class="section-heading-lg">Tentang Saya</h2>
+              <div class="tentang-paragraphs">
+                <p>Perkenalkan, nama saya Kamrillah. S. Kalian bisa memanggilku Aril atau Beliau. Saat ini saya sedang menempuh studi di Program Studi Pendidikan Matematika, Universitas Sembilanbelas November Kolaka. Di luar rutinitas akademis, saya adalah seorang pecinta fotografi dan videografi yang mengandalkan smartphone sebagai medium utama berkarya.</p>
+                <p>Bagi saya, keindahan visual tidak selalu menuntut peralatan yang rumit. Melalui lensa sederhana, saya belajar menangkap momen sehari-hari, menonjolkan detail yang sering terlewatkan, dan merangkai cerita visual yang jujur. Keterbatasan alat justru menjadi ruang eksplorasi untuk memaksimalkan kreativitas.</p>
+                <p>Melalui karya-karya visual yang saya hasilkan, saya berusaha menangkap cerita sederhana yang sering terlewatkan oleh banyak orang.</p>
+              </div>
             </div>
-            <div class="marquee-content">
-              <span>Math Education Student</span><span class="flower-icon"></span>
-              <span>Mobile Photography</span><span class="flower-icon"></span>
-              <span>Mobile Videography</span><span class="flower-icon"></span>
-              <span>Visual Storyteller</span><span class="flower-icon"></span>
-              <span>Hobby</span><span class="flower-icon"></span>
+
+            <!-- ID Card & Tali Lanyard (wadah & tali dibuat di kode) -->
+            <div class="idcard-stage" id="idCardStage">
+              <svg class="lanyard-svg" id="lanyardSvg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lanyardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#050D42" />
+                    <stop offset="50%" stop-color="#112A8A" />
+                    <stop offset="100%" stop-color="#040A33" />
+                  </linearGradient>
+                </defs>
+                <path id="lanyardStrap" fill="none" stroke="url(#lanyardGrad)" stroke-width="28" />
+                <path id="lanyardHighlight" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+              </svg>
+
+              <div class="idcard-draggable" id="idCard" title="Tahan dan tarik ID Card">
+                <div class="idcard-clasp" aria-hidden="true">
+                  <div class="clasp-loop"></div>
+                  <div class="clasp-ring"></div>
+                  <div class="clasp-hook"></div>
+                </div>
+                <div class="idcard-holder">
+                  <div class="idcard-slot-hole"></div>
+                  <div class="idcard-window">
+                    <!-- Masukkan foto isi ID Card Anda di: assets/img/id-card.png -->
+                    <img src="assets/img/id-card.png" alt="ID Card Kamrillah. S" draggable="false" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+       
+
+</div> <!-- Penutup .tentang-grid -->
+      </div> <!-- Penutup .tentang-frame -->
+    </div> <!-- Penutup .container -->
+
+    <!-- Pita 3 berada DI LUAR .container agar selebar layar penuh -->
+    <div class="marquee-band marquee-band--left" aria-hidden="true">
+      <div class="marquee-backdrop"></div>
+      <div class="marquee-strip">
+        <div class="marquee-track">
+          <div class="marquee-content">
+            <span>Math Education Student</span><span class="flower-icon"></span>
+            <span>Mobile Photography</span><span class="flower-icon"></span>
+            <span>Mobile Videography</span><span class="flower-icon"></span>
+            <span>Visual Storyteller</span><span class="flower-icon"></span>
+            <span>Hobby</span><span class="flower-icon"></span>
+          </div>
+          <div class="marquee-content">
+            <span>Math Education Student</span><span class="flower-icon"></span>
+            <span>Mobile Photography</span><span class="flower-icon"></span>
+            <span>Mobile Videography</span><span class="flower-icon"></span>
+            <span>Visual Storyteller</span><span class="flower-icon"></span>
+            <span>Hobby</span><span class="flower-icon"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
     <!-- ================= 4. RIWAYAT PENDIDIKAN ================= -->
     <section id="pendidikan" class="section-pendidikan">
@@ -260,133 +312,68 @@
           <h2 class="section-heading-md">Riwayat Pendidikan</h2>
         </div>
 
-        <div class="edu-timeline">
-          <!-- Baris 1: SD Negeri 4 Gu (Kiri) + Doodle Tempat Pensil (Kanan) -->
-          <div class="edu-row reveal">
-            <div class="edu-card">
-              <div class="edu-card-bar"></div>
-              <div class="edu-card-body">
-                <span class="edu-year">2012-2018</span>
-                <h3 class="edu-school">SD Negeri 4 Gu</h3>
-                <p class="edu-major">Sekolah Dasar</p>
+        <div class="edu-timeline-v2" id="eduTimeline">
+          <!-- Garis vertikal tengah yang beranimasi seperti menulis saat scroll -->
+          <div class="edu-center-track" aria-hidden="true">
+            <div class="edu-center-line" id="eduCenterLine"></div>
+          </div>
+
+          <!-- 1. SD -->
+          <div class="edu-row-v2 reveal">
+            <div class="edu-card-v2">
+              <div class="edu-card-top">
+                <span class="edu-inst-logo"><img src="assets/img/logo-sd.png" alt="Logo SD" /></span>
+                <h3 class="edu-school-v2">SD Negeri 4 Gu</h3>
               </div>
+              <p class="edu-major-v2">Sekolah Dasar</p>
+              <span class="edu-year-v2">2012-2018</span>
             </div>
-            <div class="edu-doodle" aria-hidden="true">
-              <!-- Doodle SVG: Tempat Pensil Kotak-Kotak + Pena, Pensil, Penggaris -->
-              <svg viewBox="0 0 180 150" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M108 75 L125 22 L145 28 L128 81 Z"/>
-                <path d="M123 33 l6 2 M120 43 l6 2 M117 53 l6 2 M114 63 l6 2"/>
-                <path d="M78 75 L92 30 L104 34 L90 78 Z"/>
-                <path d="M92 30 L102 18 L104 34"/>
-                <path d="M48 76 L38 40 L48 34 L58 75"/>
-                <path d="M40 48 L52 45"/>
-                <rect x="30" y="75" width="120" height="58" rx="16"/>
-                <path d="M30 92 Q90 98 150 92"/>
-                <path d="M48 76 v56 M68 75 v58 M88 75 v58 M108 75 v58 M128 75 v58"/>
-                <path d="M30 110 H150 M32 124 H148"/>
-                <circle cx="144" cy="86" r="4"/>
-              </svg>
-            </div>
+            <div class="edu-node" aria-hidden="true"></div>
+            <div class="edu-doodle" aria-hidden="true"><!-- Tempel SVG Tempat Pensil dari kode lama di sini --></div>
           </div>
 
-          <!-- Panah Melingkar 1 (Kiri ke Kanan Bawah) -->
-          <div class="curly-arrow arrow-right reveal" aria-hidden="true">
-            <svg viewBox="0 0 140 120" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 15 C75 20, 95 75, 55 92 C25 104, 18 65, 52 58 C88 50, 112 75, 118 106"/>
-              <path d="M106 94 L118 108 L128 91"/>
-            </svg>
-          </div>
-
-          <!-- Baris 2: Doodle Buku & Lampu Ide (Kiri) + SMP Negeri 3 Buton Tengah (Kanan) -->
-          <div class="edu-row edu-row--reverse reveal">
-            <div class="edu-doodle" aria-hidden="true">
-              <!-- Doodle SVG: Buku Terbuka & Lampu Ide -->
-              <svg viewBox="0 0 180 160" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M78 44 C70 36, 70 20, 86 18 C102 16, 106 34, 96 44 L94 52 H80 Z"/>
-                <path d="M81 55 H93 M83 59 H91"/>
-                <path d="M86 30 v12 M81 33 l5 3 5-3"/>
-                <path d="M62 28 l-7 -4 M64 16 l-5 -6 M86 10 V3 M108 16 l5 -6 M112 28 l7 -4"/>
-                <path d="M34 138 L24 85 C48 78, 72 82, 86 96 C100 82, 124 78, 148 85 L158 138 C130 126, 104 128, 86 142 C68 128, 48 126, 34 138 Z"/>
-                <path d="M86 96 V142"/>
-                <path d="M36 96 C54 91, 70 94, 80 103 M38 107 C56 102, 70 105, 80 114 M40 118 C56 113, 70 116, 80 125"/>
-                <path d="M138 96 C120 91, 104 94, 94 103 M136 107 C118 102, 104 105, 94 114 M134 118 C118 113, 104 116, 94 125"/>
-              </svg>
-            </div>
-            <div class="edu-card">
-              <div class="edu-card-bar"></div>
-              <div class="edu-card-body">
-                <span class="edu-year">2018-2021</span>
-                <h3 class="edu-school">SMP Negeri 3 Buton Tengah</h3>
-                <p class="edu-major">Sekolah Menengah Pertama</p>
+          <!-- 2. SMP -->
+          <div class="edu-row-v2 edu-row-v2--reverse reveal">
+            <div class="edu-doodle" aria-hidden="true"><!-- Tempel SVG Buku & Lampu Ide dari kode lama di sini --></div>
+            <div class="edu-node" aria-hidden="true"></div>
+            <div class="edu-card-v2">
+              <div class="edu-card-top">
+                <span class="edu-inst-logo"><img src="assets/img/logo-smp.png" alt="Logo SMP" /></span>
+                <h3 class="edu-school-v2">SMP Negeri 3 Buton Tengah</h3>
               </div>
+              <p class="edu-major-v2">Sekolah Menengah Pertama</p>
+              <span class="edu-year-v2">2018-2021</span>
             </div>
           </div>
 
-          <!-- Panah Melingkar 2 (Kanan ke Kiri Bawah) -->
-          <div class="curly-arrow arrow-left reveal" aria-hidden="true">
-            <svg viewBox="0 0 140 120" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M125 15 C65 20, 45 75, 85 92 C115 104, 122 65, 88 58 C52 50, 28 75, 22 106"/>
-              <path d="M12 91 L22 108 L34 94"/>
-            </svg>
-          </div>
-
-          <!-- Baris 3: SMA Negeri 1 Lakudo (Kiri) + Doodle Buku & Lampu Belajar (Kanan) -->
-          <div class="edu-row reveal">
-            <div class="edu-card">
-              <div class="edu-card-bar"></div>
-              <div class="edu-card-body">
-                <span class="edu-year">2021-2024</span>
-                <h3 class="edu-school">SMA Negeri 1 Lakudo</h3>
-                <p class="edu-major">Jurusan MIPA</p>
+          <!-- 3. SMA -->
+          <div class="edu-row-v2 reveal">
+            <div class="edu-card-v2">
+              <div class="edu-card-top">
+                <span class="edu-inst-logo"><img src="assets/img/logo-sma.png" alt="Logo SMA" /></span>
+                <h3 class="edu-school-v2">SMA Negeri 1 Lakudo</h3>
               </div>
+              <p class="edu-major-v2">Sekolah Menengah Atas - Jurusan MIPA</p>
+              <span class="edu-year-v2">2021-2024</span>
             </div>
-            <div class="edu-doodle" aria-hidden="true">
-              <!-- Doodle SVG: Tumpukan Buku & Lampu Belajar -->
-              <svg viewBox="0 0 190 160" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M128 110 L146 72 L120 42"/>
-                <path d="M112 36 C100 34, 96 48, 108 56 L126 42 C126 35, 118 35, 112 36 Z"/>
-                <ellipse cx="128" cy="112" rx="18" ry="5"/>
-                <rect x="75" y="72" width="44" height="14" rx="2"/>
-                <rect x="70" y="86" width="52" height="14" rx="2"/>
-                <path d="M24 126 L42 96 C58 94, 72 98, 82 106 C94 98, 108 94, 122 96 L108 126 C94 122, 82 124, 74 132 C64 124, 44 122, 24 126 Z"/>
-                <path d="M82 106 L74 132"/>
-                <path d="M44 106 h24 M40 114 h24 M90 106 h20 M86 114 h20"/>
-              </svg>
-            </div>
+            <div class="edu-node" aria-hidden="true"></div>
+            <div class="edu-doodle" aria-hidden="true"><!-- Tempel SVG Lampu Belajar dari kode lama di sini --></div>
           </div>
 
-          <!-- Panah Melingkar 3 (Kiri ke Kanan Bawah) -->
-          <div class="curly-arrow arrow-right reveal" aria-hidden="true">
-            <svg viewBox="0 0 140 120" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 15 C75 20, 95 75, 55 92 C25 104, 18 65, 52 58 C88 50, 112 75, 118 106"/>
-              <path d="M106 94 L118 108 L128 91"/>
-            </svg>
-          </div>
-
-          <!-- Baris 4: Doodle Laptop (Kiri) + USN Kolaka (Kanan) -->
-          <div class="edu-row edu-row--reverse reveal">
-            <div class="edu-doodle" aria-hidden="true">
-              <!-- Doodle SVG: Laptop dengan Kursor -->
-              <svg viewBox="0 0 180 150" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M35 32 L118 22 L126 84 L44 96 Z"/>
-                <path d="M43 39 L112 31 L118 78 L50 88 Z"/>
-                <path d="M68 50 L60 66 M78 52 L66 72"/>
-                <path d="M90 54 L94 70 L99 64 L106 62 Z" fill="#0A1320"/>
-                <path d="M44 96 L126 84 L158 112 L72 128 Z"/>
-                <path d="M44 96 L44 102 L72 134 L158 118 L158 112"/>
-                <path d="M64 100 L122 91 M71 106 L130 97 M78 112 L138 103"/>
-                <path d="M96 116 L116 113 L122 119 L102 122 Z"/>
-              </svg>
-            </div>
-            <div class="edu-card">
-              <div class="edu-card-bar"></div>
-              <div class="edu-card-body">
-                <span class="edu-year">2024-Sekarang</span>
-                <h3 class="edu-school">Universitas Sembilanbelas November Kolaka</h3>
-                <p class="edu-major">Program Studi Pendidikan Matematika (S-1)</p>
+          <!-- 4. USN Kolaka -->
+          <div class="edu-row-v2 edu-row-v2--reverse reveal">
+            <div class="edu-doodle" aria-hidden="true"><!-- Tempel SVG Laptop dari kode lama di sini --></div>
+            <div class="edu-node" aria-hidden="true"></div>
+            <div class="edu-card-v2">
+              <div class="edu-card-top">
+                <span class="edu-inst-logo"><img src="assets/img/logo-usn.png" alt="Logo USN" /></span>
+                <h3 class="edu-school-v2">Universitas Sembilanbelas November Kolaka</h3>
               </div>
+              <p class="edu-major-v2">Program Studi Pendidikan Matematika (S-1)</p>
+              <span class="edu-year-v2">2024-Sekarang</span>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -546,7 +533,7 @@
             </p>
           </div>
 
-          <div class="kontak-card">
+          <div class="kontak-card-v2">
             <!-- Link Aktif Instagram -->
             <div class="kontak-row">
               <span class="kontak-icon" aria-hidden="true">

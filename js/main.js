@@ -2,6 +2,169 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =========================================================
      1. MENU HAMBURGER MOBILE
      ========================================================= */
+
+/* === A. INTRO: LOADING -> WELCOME -> HERO === */
+  const loadingScreen = document.getElementById("loadingScreen");
+  const welcomeScreen = document.getElementById("welcomeScreen");
+
+  if (document.body.classList.contains("page-galeri")) {
+    document.querySelectorAll('a[href^="index.html"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        sessionStorage.setItem("skipIntroOnce", "true");
+      });
+    });
+  }
+
+  const shouldSkipIntro = sessionStorage.getItem("skipIntroOnce") === "true";
+  sessionStorage.removeItem("skipIntroOnce");
+
+  if (loadingScreen && welcomeScreen && !shouldSkipIntro) {
+    window.scrollTo(0, 0);
+    setTimeout(() => {
+      loadingScreen.classList.add("is-hidden");
+      welcomeScreen.classList.add("is-active");
+      setTimeout(() => {
+        welcomeScreen.classList.add("is-hidden");
+        document.body.classList.remove("intro-locked");
+        document.body.classList.add("hero-ready");
+      }, 2400);
+    }, 2500);
+  } else {
+    document.documentElement.style.scrollBehavior = "auto";
+    if (loadingScreen) loadingScreen.style.display = "none";
+    if (welcomeScreen) welcomeScreen.style.display = "none";
+    document.body.classList.remove("intro-locked");
+    document.body.classList.add("hero-ready");
+
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) target.scrollIntoView({ behavior: "auto" });
+    }
+
+    setTimeout(() => {
+      document.documentElement.style.scrollBehavior = "";
+    }, 100);
+  }
+
+ /* === B. KURSOR CAHAYA GRADIEN MENYALA (TANPA DELAY) === */
+  const cursorEl = document.getElementById("cursorFollower");
+  if (cursorEl && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    window.addEventListener("mousemove", (e) => {
+      cursorEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+    });
+
+    document.querySelectorAll("a, button, .edu-card-v2, .karya-card, .idcard-draggable").forEach((el) => {
+      el.addEventListener("mouseenter", () => cursorEl.classList.add("is-hovering"));
+      el.addEventListener("mouseleave", () => cursorEl.classList.remove("is-hovering"));
+    });
+  }
+
+/* === C. ID CARD INTERAKTIF (RESPONSIF 1:1 SAAT DITARIK + AYUNAN HALUS) === */
+  const idCard = document.getElementById("idCard");
+  const idCardStage = document.getElementById("idCardStage");
+  const lanyardStrap = document.getElementById("lanyardStrap");
+  const lanyardHighlight = document.getElementById("lanyardHighlight");
+
+  if (idCard && idCardStage && lanyardStrap && lanyardHighlight) {
+    let dragging = false;
+    let startX = 0, startY = 0;
+    let px = 0, py = 0;
+    let vx = 0, vy = 0;
+    let tilt = 0;
+
+// Pastikan ujung tali membulat agar tidak ada sudut tajam saat miring
+    lanyardStrap.setAttribute("stroke-linecap", "round");
+    lanyardHighlight.setAttribute("stroke-linecap", "round");
+
+    function updateVisual(x, y, angleDeg) {
+      const rect = idCardStage.getBoundingClientRect();
+      const ax = rect.width / 2;
+      const ex = ax + x;
+      const ey = 138 + y; // Masuk lebih dalam ke belakang pengait besi
+
+      const ctrlX = ax + x * 0.32;
+      const ctrlY = Math.max(20, ey * 0.48);
+      // Mulai dari y = -18 (di atas garis bingkai) supaya saat ditarik miring tidak ada celah terpotong
+      const d = `M ${ax} -18 Q ${ctrlX} ${ctrlY} ${ex} ${ey}`;
+
+      lanyardStrap.setAttribute("d", d);
+      lanyardHighlight.setAttribute("d", d);
+      idCard.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angleDeg}deg)`;
+    }
+
+    function loop() {
+      if (!dragging) {
+        // Ayunan pegas lembut saat kartu dilepas
+        const stiffness = 0.065;
+        const damping = 0.86;
+        vx = (vx - px * stiffness) * damping;
+        vy = (vy - py * stiffness) * damping;
+        px += vx;
+        py += vy;
+      }
+
+      // Kemiringan kartu mengikuti sudut alami tali lanyard (searah tarikan)
+      const strapAngle = -Math.atan2(px, Math.max(80, 128 + py)) * (180 / Math.PI) * 0.55;
+      tilt += (strapAngle - tilt) * 0.25;
+
+      updateVisual(px, py, tilt);
+      requestAnimationFrame(loop);
+    }
+
+    idCard.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      vx = 0;
+      vy = 0;
+      startX = e.clientX - px;
+      startY = e.clientY - py;
+      idCard.setPointerCapture(e.pointerId);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const nextX = Math.max(-260, Math.min(260, e.clientX - startX));
+      const nextY = Math.max(-70, Math.min(220, e.clientY - startY));
+      vx = nextX - px;
+      vy = nextY - py;
+      px = nextX;
+      py = nextY;
+    });
+
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    window.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+    requestAnimationFrame(loop);
+  }
+
+/* === D. GARIS TIMELINE & BULATAN MUNCUL SAAT DISENTUH GARIS === */
+  const eduTimeline = document.getElementById("eduTimeline");
+  const eduCenterLine = document.getElementById("eduCenterLine");
+  const eduNodes = document.querySelectorAll(".edu-node");
+
+  if (eduTimeline && eduCenterLine) {
+    const updateLine = () => {
+      const r = eduTimeline.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.72 - r.top) / r.height));
+      eduCenterLine.style.height = `${progress * 100}%`;
+
+      const lineBottom = eduCenterLine.getBoundingClientRect().bottom;
+      eduNodes.forEach((node) => {
+        const nodeRect = node.getBoundingClientRect();
+        const nodeCenter = nodeRect.top + nodeRect.height / 2;
+        node.classList.toggle("is-reached", lineBottom >= nodeCenter);
+      });
+    };
+
+    window.addEventListener("scroll", updateLine, { passive: true });
+    window.addEventListener("resize", updateLine);
+    updateLine();
+  }
+  
   const navToggle = document.querySelector(".nav-toggle");
   const navLinks = document.querySelector(".nav-links");
 
@@ -87,9 +250,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     galeriGrid.innerHTML = "";
-    data.fotos.forEach((foto) => {
+    const photoRevealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            photoRevealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    galeriGrid.innerHTML = "";
+    data.fotos.forEach((foto, index) => {
       const card = document.createElement("article");
-      card.className = "photo-item";
+      card.className = "photo-item reveal";
+      card.style.transitionDelay = `${(index % 4) * 90}ms`;
       card.innerHTML = `
         <img src="${foto.src}" alt="${foto.judul}" loading="lazy" />
         <div class="photo-item-caption">
@@ -99,6 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
       card.addEventListener("click", () => openLightbox(foto));
       galeriGrid.appendChild(card);
+      photoRevealObserver.observe(card);
     });
   }
 
