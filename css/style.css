@@ -1416,3 +1416,70 @@ body.hero-ready .hero-portrait-wrap {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
+
+
+/* === PERBAIKAN TAMPILAN KHUSUS LAYAR HP === */
+@media (max-width: 720px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* 1. Ukuran teks besar Welcome & Hero agar muat di layar HP */
+  .welcome-giant {
+    font-size: clamp(2.3rem, 11vw, 3.8rem);
+  }
+
+  .hero-giant-text {
+    font-size: clamp(3.3rem, 16.5vw, 5.2rem);
+  }
+
+  .hero-stage {
+    min-height: 250px;
+  }
+
+  .hero-portrait-wrap {
+    width: 210px;
+    bottom: -45px;
+  }
+
+  .hero-caption-top,
+  .hero-caption-bottom {
+    font-size: 0.85rem;
+    padding: 0;
+  }
+
+  /* 2. Profil & Tag agar tidak keluar layar */
+  .tag-frames { left: 4px; bottom: 40px; }
+  .tag-student { right: 4px; }
+
+  /* 3. Tentang Saya & ID Card di HP */
+  .tentang-frame {
+    padding: 28px 18px;
+    overflow: hidden;
+  }
+
+  .idcard-stage {
+    margin-top: 8px;
+    min-height: 360px;
+  }
+
+  .idcard-draggable {
+    margin-top: 80px;
+  }
+
+  .idcard-holder {
+    width: 190px;
+  }
+
+  /* 4. Kartu Kontak di HP */
+  .kontak-card-v2 {
+    padding: 24px 20px;
+    gap: 18px;
+  }
+
+  .kontak-row {
+    font-size: 0.98rem;
+    gap: 14px;
+    word-break: break-word;
+  }
+}
