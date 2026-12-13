@@ -41,6 +41,12 @@ const GALERI_DATA = {
         judul: "Bunga Celosia di Lahan Terbuka",
         keterangan: "Natural light — Mobile Photography"
       }
+
+      {
+        src: "assets/img/galeri/nature/N-1.jpg",
+        judul: "Pemandangan di Tepi Pantai",
+        keterangan: "Natural Place — Mobile Photography"
+      }
       // Tambahkan foto Nature Photography baru di sini
     ]
   },
