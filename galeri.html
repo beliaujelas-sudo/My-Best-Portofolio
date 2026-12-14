@@ -58,17 +58,19 @@
       </div>
 
       <header class="galeri-detail-header">
-        <div class="section-header-inline">
-          <span class="triangle-back-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#B2C2D2"><path d="M18 4L6 12l12 8z"/></svg>
-          </span>
-          <h1 class="section-heading-md" id="galeriTitle">Memuat Kategori...</h1>
+        <div class="section-frame galeri-detail-frame">
+        <!-- Banner Judul Poligon Simetris di Tengah Atas -->
+        <div class="chamfer-banner chamfer-banner--center">
+          <div class="chamfer-banner-inner">
+            <span class="header-icon-circle" id="galeriIcon" aria-hidden="true"></span>
+            <h1 class="section-heading-md" id="galeriTitle">Memuat Kategori...</h1>
+          </div>
         </div>
-        <p class="galeri-detail-subtitle" id="galeriSubtitle"></p>
-      </header>
 
-      <!-- Grid Foto Dinamis (Diisi otomatis dari js/galeri-data.js) -->
-      <section class="galeri-photos-grid" id="galeriPhotosGrid" aria-live="polite"></section>
+        <p class="galeri-detail-subtitle" id="galeriSubtitle"></p>
+
+        <section class="galeri-photos-grid" id="galeriPhotosGrid" aria-live="polite"></section>
+      </div>
     </div>
   </main>
 

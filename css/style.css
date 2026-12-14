@@ -1483,3 +1483,484 @@ body.hero-ready .hero-portrait-wrap {
     word-break: break-word;
   }
 }
+
+
+
+/* =========================================================
+   PEMBARUAN TEMA V3: GRADASI NAVY-TEAL, NAVBAR PUTIH, BANNER MIRING
+   ========================================================= */
+
+/* 1. Latar Belakang Gradasi Navy ke Teal */
+body,
+.intro-overlay {
+  background: linear-gradient(180deg, #000B33 0%, #032E52 52%, #046880 100%) fixed;
+}
+
+/* 2. Navbar Gaya Baru (Gradasi Teal + Border Putih + Logo Putih + Kontak Putih) */
+.navbar {
+  background: linear-gradient(90deg, rgba(0, 14, 58, 0.88) 0%, rgba(4, 96, 118, 0.88) 50%, rgba(0, 14, 58, 0.88) 100%);
+  border: 1.5px solid #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+.nav-logo-circle {
+  background-color: transparent;
+  border: 1.5px solid #FFFFFF;
+}
+
+.nav-logo-circle img {
+  width: 66%;
+  height: 66%;
+  filter: none; /* Logo di Navbar kembali berwarna putih */
+}
+
+.kontak-logo-circle img {
+  width: 68%;
+  height: 68%;
+  filter: invert(1); /* Logo di Kontak tetap hitam di dalam lingkaran biru muda */
+}
+
+.nav-cta {
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+}
+
+.nav-cta:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* 3. Gradasi Teks Besar Welcome & Hero (PORTOFOLIO) */
+.welcome-giant {
+  background: linear-gradient(90deg, #FFFFFF 0%, #7CC4FA 50%, #0095FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-giant-text {
+  background: linear-gradient(90deg, #0A66C2 0%, #7EC8F8 52%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 4. Tombol Profil & Floating Tag (Gradasi Teal + Garis Putih) */
+.btn-split-text {
+  background: linear-gradient(90deg, #031B45 0%, #046880 100%);
+  border: 1.5px solid #FFFFFF;
+}
+
+.floating-tag {
+  background: linear-gradient(90deg, #031B45 0%, #046880 100%);
+  border: 1.5px solid #FFFFFF;
+}
+
+/* 5. Header Banner Menempel Kiri Bersudut Miring (Pendidikan, Galeri, Kontak) */
+.chamfer-banner {
+  display: inline-block;
+  margin-left: calc(50% - 50vw);
+  padding: 2px 2px 2px 0;
+  background: #B2C2D2;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 32%, 100% 68%, calc(100% - 22px) 100%, 0 100%);
+}
+
+.chamfer-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 46px 12px max(24px, calc(50vw - 536px));
+  background: linear-gradient(90deg, #021840 0%, #033E5F 100%);
+  clip-path: polygon(0 0, calc(100% - 21px) 0, 100% 32%, 100% 68%, calc(100% - 21px) 100%, 0 100%);
+}
+
+/* 6. Kartu Transparan Halus agar Gradasi Latar Terlihat */
+.tentang-frame,
+.edu-card-v2,
+.karya-card,
+.kontak-card-v2 {
+  background: rgba(2, 20, 48, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+/* 7. Ornamen Jaring Heksagon & Titik Miring Hero */
+.hex-ornament {
+  position: absolute;
+  width: 240px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+.hex-tl { top: 0; left: 0; }
+.hex-br,
+.hex-karya-br { bottom: 0; right: 0; }
+
+.hero-dots-tl {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  width: 200px;
+  height: 180px;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1.6px, transparent 1.6px);
+  background-size: 16px 16px;
+  transform: rotate(-18deg);
+  -webkit-mask-image: linear-gradient(135deg, black 25%, transparent 75%);
+  mask-image: linear-gradient(135deg, black 25%, transparent 75%);
+}
+
+@media (max-width: 720px) {
+  .hex-ornament { width: 150px; }
+  .hero-dots-tl { width: 130px; height: 120px; }
+  .chamfer-banner-inner { padding: 10px 34px 10px 18px; }
+}
+
+
+
+
+/* =========================================================
+   BINGKAI SECTION & BANNER SIMETRIS TENGAH ATAS (V3.1)
+   ========================================================= */
+.section-frame {
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 26px;
+  padding: 68px 40px 52px;
+  background: rgba(2, 18, 48, 0.35);
+}
+
+/* =========================================================
+   BINGKAI SECTION & BANNER JUDUL TENGAH ATAS (BERSIH)
+   ========================================================= */
+.section-frame {
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 26px;
+  padding: 68px 40px 52px;
+  background: rgba(2, 18, 48, 0.35);
+}
+
+.section-frame > .chamfer-banner.chamfer-banner--center {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  right: auto;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: 2px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  clip-path: none; /* Mematikan clip-path lama agar bayangan tidak terpotong kotak */
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.25s ease,
+              opacity 0.6s ease;
+}
+
+.section-frame > .chamfer-banner.chamfer-banner--center::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #B2C2D2;
+  z-index: 0;
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 34%,
+    100% 66%,
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% 66%,
+    0% 34%
+  );
+}
+
+.section-frame > .chamfer-banner.chamfer-banner--center::after {
+  content: none;
+  display: none;
+}
+
+.section-frame > .chamfer-banner.chamfer-banner--center.reveal {
+  transform: translate(-50%, calc(-50% + 18px)) scale(0.98);
+}
+
+.section-frame > .chamfer-banner.chamfer-banner--center.reveal.is-visible {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.section-frame > .chamfer-banner.chamfer-banner--center.reveal.is-visible:hover,
+.section-frame > .chamfer-banner.chamfer-banner--center:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: none;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.9));
+}
+
+.section-frame > .chamfer-banner.chamfer-banner--center:active {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: none;
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.95));
+}
+
+
+.chamfer-banner--center .chamfer-banner-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 36px;
+  background: linear-gradient(90deg, #000B33 0%, #032E52 50%, #046880 100%);
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 34%,
+    100% 66%,
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% 66%,
+    0% 34%
+  );
+}
+
+.chamfer-banner--center .section-heading-md {
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.edu-frame .edu-timeline-v2 {
+  margin-top: 12px;
+}
+
+.edu-frame .pos-top-right { top: 44px; right: 28px; }
+.edu-frame .pos-mid-left  { top: 42%; left: 24px; }
+.edu-frame .pos-bot-right { top: 60%; right: 28px; }
+.edu-frame .pos-bot-left  { bottom: 32px; left: 24px; }
+
+.karya-frame {
+  overflow: visible;
+}
+
+.karya-frame .karya-grid {
+  margin-top: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.karya-frame .pos-karya-tr { top: 44px; right: 26px; }
+.karya-frame .pos-karya-bl { bottom: 28px; left: 24px; }
+
+.karya-hex-ornament {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  width: 210px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.kontak-frame {
+  margin-bottom: 18px;
+}
+
+.kontak-top-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.kontak-frame .kontak-grid {
+  padding-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .section-frame {
+    padding: 58px 24px 36px;
+  }
+
+  .kontak-top-action {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .section-frame {
+    padding: 50px 16px 32px;
+    border-radius: 20px;
+  }
+
+  .section-frame > .chamfer-banner.chamfer-banner--center::before {
+    clip-path: polygon(
+      14px 0%,
+      calc(100% - 14px) 0%,
+      100% 34%,
+      100% 66%,
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0% 66%,
+      0% 34%
+    );
+  }
+
+  .chamfer-banner--center .chamfer-banner-inner {
+    gap: 10px;
+    padding: 10px 24px;
+    clip-path: polygon(
+      14px 0%,
+      calc(100% - 14px) 0%,
+      100% 34%,
+      100% 66%,
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0% 66%,
+      0% 34%
+    );
+  }
+
+  .chamfer-banner--center .header-icon-circle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .chamfer-banner--center .header-icon-circle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .chamfer-banner--center .section-heading-md {
+    font-size: 1.15rem;
+  }
+
+  .karya-hex-ornament {
+    width: 140px;
+    right: 10px;
+    bottom: 8px;
+  }
+}
+
+
+
+/* =========================================================
+   KHUSUS KOTAK KONTAK: KAPSUL LONJONG BERBINGKAI
+   ========================================================= */
+.kontak-frame .kontak-card-v2 {
+  background: transparent;
+  border: 2px solid #FFFFFF;
+  border-radius: 22px;
+  padding: 28px 32px;
+  gap: 18px;
+  backdrop-filter: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease;
+}
+
+.kontak-frame .kontak-card-v2:hover {
+  transform: scale(1.02);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.kontak-frame .kontak-row {
+  width: min(360px, 100%);
+  background: rgba(34, 58, 94, 0.75);
+  border: 1.8px solid #B2C2D2;
+  border-radius: 9999px;
+  padding: 11px 24px;
+  gap: 18px;
+  font-size: 1.05rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.kontak-frame .kontak-row:hover {
+  background: rgba(45, 76, 120, 0.9);
+  transform: translateX(4px);
+}
+
+.kontak-frame .kontak-link {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.kontak-frame .kontak-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .kontak-frame .kontak-card-v2 {
+    padding: 20px 16px;
+    gap: 14px;
+  }
+
+  .kontak-frame .kontak-row {
+    width: 100%;
+    padding: 10px 18px;
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+
+
+
+
+.kontak-frame .kontak-row--link {
+  cursor: pointer;
+}
+
+.kontak-frame .kontak-row--link:hover {
+  border-color: #FFFFFF;
+}
+
+
+
+
+/* =========================================================
+   EFEK MENGEMBANG & BAYANGAN: TAG PROFIL + TOMBOL SPLIT
+   ========================================================= */
+.floating-tag,
+.btn-split {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              opacity 0.2s ease;
+}
+
+.floating-tag:hover,
+.btn-split:hover {
+  transform: scale(1.06);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
+  opacity: 1;
+}
+
+.floating-tag:active,
+.btn-split:active {
+  transform: scale(1.08);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.75);
+}
+
+
+
+/* =========================================================
+   HALAMAN DETAIL GALERI: BINGKAI LUAR & JUDUL POLIGON
+   ========================================================= */
+.galeri-detail-frame {
+  margin-top: 52px;
+}
+
+.galeri-detail-frame .galeri-detail-subtitle {
+  text-align: center;
+  margin: 0 auto 32px;
+  max-width: 680px;
+}
+
+@media (max-width: 720px) {
+  .galeri-detail-frame {
+    margin-top: 40px;
+  }
+}
