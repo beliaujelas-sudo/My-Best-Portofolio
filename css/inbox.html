@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Private Inbox — Kamrillah. S</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-a: #000B33;
+      --bg-b: #032E52;
+      --bg-c: #046880;
+      --panel: rgba(5, 22, 50, 0.86);
+      --border: rgba(178, 194, 210, 0.35);
+      --text: #F1F5F9;
+      --muted: #B6C6D8;
+      --accent: #1BA0B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(155deg, var(--bg-a) 0%, var(--bg-b) 55%, var(--bg-c) 100%) fixed;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* ===== LAYAR LOGIN ADMIN ===== */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: min(400px, 100%);
+      background: var(--panel);
+      border: 1.5px solid rgba(203, 224, 245, 0.7);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .brand-circle {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-circle img { width: 66%; height: 66%; object-fit: contain; }
+    .login-card h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .login-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 24px; }
+
+    .login-field {
+      width: 100%;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1.4px solid var(--border);
+      background: rgba(10, 26, 54, 0.85);
+      color: #FFFFFF;
+      padding: 0 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .login-field:focus { border-color: #7EC8F8; }
+
+    .login-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1.4px solid rgba(255, 255, 255, 0.8);
+      background: linear-gradient(90deg, #0D5C7A, #1790A5);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .login-btn:hover { opacity: 0.94; }
+    .login-err { min-height: 18px; font-size: 0.82rem; color: #FCA5A5; margin: 6px 0 2px; }
+    .back-home { display: inline-block; margin-top: 18px; font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+    .back-home:hover { color: #FFFFFF; text-decoration: underline; }
+
+    /* ===== DASHBOARD PRIVATE INBOX ===== */
+    .dash {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+    }
+
+    .sidebar {
+      background: rgba(3, 18, 42, 0.9);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 6px;
+    }
+
+    .sb-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sb-logo img { width: 64%; height: 64%; object-fit: contain; }
+    .sb-name { font-weight: 800; font-size: 1rem; line-height: 1.2; }
+    .sb-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .sb-nav { display: flex; flex-direction: column; gap: 6px; }
+
+    .sb-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .sb-btn:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+    .sb-btn.active {
+      background: linear-gradient(90deg, rgba(13, 92, 122, 0.75), rgba(27, 160, 184, 0.35));
+      border-color: rgba(126, 200, 248, 0.45);
+      color: #FFFFFF;
+    }
+
+    .sb-badge {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: #021833;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .sb-cats {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 12px;
+      margin-top: 2px;
+    }
+
+    .sb-footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+
+    .main {
+      padding: 28px 30px 40px;
+      overflow-x: hidden;
+    }
+
+    .main-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .main-title { display: flex; align-items: center; gap: 14px; }
+    .main-title svg { width: 32px; height: 32px; color: #FFFFFF; flex-shrink: 0; }
+    .main-title h2 { font-size: 1.55rem; font-weight: 800; }
+    .main-title p { font-size: 0.88rem; color: var(--muted); }
+
+    .search-box {
+      width: min(280px, 100%);
+      height: 40px;
+      border-radius: 9999px;
+      border: 1.2px solid var(--border);
+      background: rgba(5, 22, 50, 0.85);
+      color: #FFFFFF;
+      padding: 0 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1.2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(27, 160, 184, 0.16);
+      border: 1px solid rgba(126, 200, 248, 0.35);
+      color: #7EC8F8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon svg { width: 22px; height: 22px; }
+    .stat-num { font-size: 1.55rem; font-weight: 800; line-height: 1.1; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    .table-wrap {
+      background: var(--panel);
+      border: 1.2px solid var(--border);
+      border-radius: 18px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(178, 194, 210, 0.16);
+      font-size: 0.9rem;
+    }
+
+    th { color: var(--muted); font-weight: 600; font-size: 0.82rem; }
+    tbody tr { cursor: pointer; transition: background 0.15s ease; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+    tbody tr.unread td.col-name { font-weight: 700; color: #FFFFFF; }
+
+    .dot-unread {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38BDF8;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .cat-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cat-Saran { background: rgba(59, 130, 246, 0.25); color: #93C5FD; border: 1px solid rgba(147, 197, 253, 0.35); }
+    .cat-Kolaborasi { background: rgba(217, 119, 6, 0.25); color: #FCD34D; border: 1px solid rgba(252, 211, 77, 0.35); }
+    .cat-Kritik { background: rgba(225, 29, 72, 0.24); color: #FDA4AF; border: 1px solid rgba(253, 164, 175, 0.35); }
+    .cat-Sapaan { background: rgba(20, 184, 166, 0.24); color: #5EEAD4; border: 1px solid rgba(94, 234, 212, 0.35); }
+
+    .col-snippet {
+      max-width: 320px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--muted);
+    }
+
+    .col-time { white-space: nowrap; color: var(--muted); font-size: 0.83rem; }
+
+    .row-actions { display: flex; gap: 6px; }
+    .act-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .act-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .act-btn--del:hover { background: rgba(225, 29, 72, 0.45); border-color: #FDA4AF; }
+
+    .empty-row { text-align: center; color: var(--muted); padding: 40px 20px !important; }
+
+    /* Detail Pesan Modal */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 8, 24, 0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .detail-card {
+      width: min(540px, 100%);
+      background: #061C3D;
+      border: 1.5px solid rgba(203, 224, 245, 0.75);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-body {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      max-height: 50vh;
+      overflow-y: auto;
+    }
+
+    .detail-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (max-width: 960px) {
+      .dash { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .main { padding: 20px 16px 32px; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR LOGIN ADMIN -->
+  <section id="loginScreen" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand-circle">
+        <img src="assets/img/logo-kamrillah.png" alt="Logo Kamrillah. S" onerror="this.style.display='none'" />
+      </div>
+      <h1>Private Inbox Login</h1>
+      <p>Khusus pemilik website portofolio Kamrillah. S</p>
+      <input type="email" id="loginEmail" class="login-field" placeholder="Email Admin" required autocomplete="username" />
+      <input type="password" id="loginPass" class="login-field" placeholder="Password" required autocomplete="current-password" />
+      <p id="loginErr" class="login-err" role="alert"></p>
+      <button type="submit" id="loginBtn" class="login-btn">Masuk ke Dashboard</button>
+      <a href="index.html" class="back-home">&larr; Kembali ke Portofolio</a>
+    </form>
+  </section>
+
+  <!-- DASHBOARD MY PRIVATE INBOX -->
+  <div id="dashboard" class="dash" hidden>
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">
+          <img src="assets/img/logo-kamrillah.png" alt="Logo" onerror="this.style.display='none'" />
+        </div>
+        <div>
+          <div class="sb-name">Kamrillah. S</div>
+          <div class="sb-sub">Private Inbox</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <button class="sb-btn active" data-filter="all">
+          <span>Inbox</span>
+          <span class="sb-badge" id="badgeAll">0</span>
+        </button>
+        <button class="sb-btn" data-filter="unread">
+          <span>Belum Dibaca</span>
+          <span class="sb-badge" id="badgeUnread">0</span>
+        </button>
+        <div style="font-size:0.78rem; color:var(--muted); padding:10px 14px 2px; font-weight:700;">Kategori</div>
+        <div class="sb-cats">
+          <button class="sb-btn" data-filter="Saran"><span>Saran</span></button>
+          <button class="sb-btn" data-filter="Kritik"><span>Kritik</span></button>
+          <button class="sb-btn" data-filter="Kolaborasi"><span>Kolaborasi</span></button>
+          <button class="sb-btn" data-filter="Sapaan"><span>Sapaan</span></button>
+        </div>
+      </nav>
+
+      <div class="sb-footer">
+        <a href="index.html" class="sb-btn" style="text-decoration:none;"><span>&larr; Lihat Website</span></a>
+        <button id="logoutBtn" class="sb-btn" style="color:#FDA4AF;"><span>Keluar (Logout)</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-head">
+        <div class="main-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>
+          </svg>
+          <div>
+            <h2>My Private Inbox</h2>
+            <p>Kumpulan pesan, saran, kritik, dan ajakan kolaborasi dari pengunjung website.</p>
+          </div>
+        </div>
+        <input type="search" id="searchInput" class="search-box" placeholder="Cari pesan..." />
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </div>
+          <div><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Pesan</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div><div class="stat-num" id="statUnread">0</div><div class="stat-label">Belum Dibaca</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/></svg>
+          </div>
+          <div><div class="stat-num" id="statKolab">0</div><div class="stat-label">Kolaborasi</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div><div class="stat-num" id="statSaranKritik">0</div><div class="stat-label">Saran / Kritik</div></div>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Kategori</th>
+              <th>Pesan</th>
+              <th>Waktu</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="messagesBody">
+            <tr><td colspan="5" class="empty-row">Memuat pesan...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL DETAIL PESAN -->
+  <div id="detailModal" class="detail-overlay" hidden>
+    <div class="detail-card">
+      <div class="detail-top">
+        <div>
+          <h3 id="detailNama" style="font-size:1.25rem; margin-bottom:6px;"></h3>
+          <span id="detailKat" class="cat-pill"></span>
+          <span id="detailWaktu" style="font-size:0.82rem; color:var(--muted); margin-left:8px;"></span>
+        </div>
+      </div>
+      <div id="detailIsi" class="detail-body"></div>
+      <div class="detail-actions">
+        <button id="detailToggleRead" class="act-btn">Tandai Belum Dibaca</button>
+        <button id="detailDelete" class="act-btn act-btn--del">Hapus</button>
+        <button id="detailClose" class="act-btn" style="background:var(--accent); color:#021833; font-weight:700; border:none;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      doc,
+      updateDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { auth, db } from "./js/firebase-config.js";
+
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("loginForm");
+    const loginErr = document.getElementById("loginErr");
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const searchInput = document.getElementById("searchInput");
+    const messagesBody = document.getElementById("messagesBody");
+
+    const detailModal = document.getElementById("detailModal");
+    const detailNama = document.getElementById("detailNama");
+    const detailKat = document.getElementById("detailKat");
+    const detailWaktu = document.getElementById("detailWaktu");
+    const detailIsi = document.getElementById("detailIsi");
+    const detailToggleRead = document.getElementById("detailToggleRead");
+    const detailDelete = document.getElementById("detailDelete");
+    const detailClose = document.getElementById("detailClose");
+
+    let allMessages = [];
+    let activeFilter = "all";
+    let unsubscribeSnapshot = null;
+    let activeMsg = null;
+
+    function formatWaktu(ts) {
+      if (!ts || !ts.toDate) return "Baru saja";
+      return new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(ts.toDate());
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateStats() {
+      const total = allMessages.length;
+      const unread = allMessages.filter((m) => !m.dibaca).length;
+      const kolab = allMessages.filter((m) => m.kategori === "Kolaborasi").length;
+      const sk = allMessages.filter((m) => m.kategori === "Saran" || m.kategori === "Kritik").length;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statUnread").textContent = unread;
+      document.getElementById("statKolab").textContent = kolab;
+      document.getElementById("statSaranKritik").textContent = sk;
+      document.getElementById("badgeAll").textContent = total;
+      document.getElementById("badgeUnread").textContent = unread;
+    }
+
+    function renderTable() {
+      const keyword = (searchInput.value || "").trim().toLowerCase();
+      const filtered = allMessages.filter((m) => {
+        if (activeFilter === "unread" && m.dibaca) return false;
+        if (["Saran", "Kritik", "Kolaborasi", "Sapaan"].includes(activeFilter) && m.kategori !== activeFilter) {
+          return false;
+        }
+        if (keyword) {
+          const hay = `${m.nama} ${m.kategori} ${m.pesan}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        messagesBody.innerHTML = `<tr><td colspan="5" class="empty-row">Belum ada pesan pada filter ini.</td></tr>`;
+        return;
+      }
+
+      messagesBody.innerHTML = filtered.map((m) => `
+        <tr class="${m.dibaca ? "" : "unread"}" data-id="${m.id}">
+          <td class="col-name">${escapeHtml(m.nama)}${m.dibaca ? "" : `<span class="dot-unread" title="Belum dibaca"></span>`}</td>
+          <td><span class="cat-pill cat-${escapeHtml(m.kategori)}">${escapeHtml(m.kategori)}</span></td>
+          <td class="col-snippet">${escapeHtml(m.pesan)}</td>
+          <td class="col-time">${formatWaktu(m.createdAt)}</td>
+          <td class="row-actions">
+            <button class="act-btn js-read">${m.dibaca ? "Belum dibaca" : "Tandai baca"}</button>
+            <button class="act-btn act-btn--del js-del">Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    messagesBody.addEventListener("click", async (e) => {
+      const row = e.target.closest("tr[data-id]");
+      if (!row) return;
+      const msg = allMessages.find((m) => m.id === row.dataset.id);
+      if (!msg) return;
+
+      if (e.target.closest(".js-read")) {
+        e.stopPropagation();
+        await updateDoc(doc(db, "messages", msg.id), { dibaca: !msg.dibaca });
+        return;
+      }
+
+      if (e.target.closest(".js-del")) {
+        e.stopPropagation();
+        if (confirm(`Hapus pesan dari "${msg.nama}"?`)) {
+          await deleteDoc(doc(db, "messages", msg.id));
+        }
+        return;
+      }
+
+      openDetail(msg);
+    });
+
+    async function openDetail(msg) {
+      activeMsg = msg;
+      detailNama.textContent = msg.nama;
+      detailKat.textContent = msg.kategori;
+      detailKat.className = `cat-pill cat-${msg.kategori}`;
+      detailWaktu.textContent = formatWaktu(msg.createdAt);
+      detailIsi.textContent = msg.pesan;
+      detailToggleRead.textContent = msg.dibaca ? "Tandai Belum Dibaca" : "Tandai Dibaca";
+      detailModal.hidden = false;
+
+      if (!msg.dibaca) {
+        await updateDoc(doc(db, "messages", msg.id), { dibaca: true });
+        activeMsg.dibaca = true;
+        detailToggleRead.textContent = "Tandai Belum Dibaca";
+      }
+    }
+
+    detailClose.addEventListener("click", () => { detailModal.hidden = true; });
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.hidden = true; });
+
+    detailToggleRead.addEventListener("click", async () => {
+      if (!activeMsg) return;
+      const next = !activeMsg.dibaca;
+      await updateDoc(doc(db, "messages", activeMsg.id), { dibaca: next });
+      activeMsg.dibaca = next;
+      detailToggleRead.textContent = next ? "Tandai Belum Dibaca" : "Tandai Dibaca";
+    });
+
+    detailDelete.addEventListener("click", async () => {
+      if (!activeMsg) return;
+      if (confirm(`Hapus pesan dari "${activeMsg.nama}"?`)) {
+        await deleteDoc(doc(db, "messages", activeMsg.id));
+        detailModal.hidden = true;
+      }
+    });
+
+    document.querySelectorAll(".sb-btn[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sb-btn[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTable);
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginErr.textContent = "";
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Memeriksa...";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("loginEmail").value.trim(),
+          document.getElementById("loginPass").value
+        );
+      } catch (err) {
+        loginErr.textContent = "Email atau password salah.";
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Masuk ke Dashboard";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    function startListener() {
+      const q = query(collection(db, "messages"), orderBy("createdAt", "desc"));
+      unsubscribeSnapshot = onSnapshot(q, (snap) => {
+        allMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        updateStats();
+        renderTable();
+      }, (err) => {
+        console.error(err);
+        messagesBody.innerHTML = `<tr><td colspan="5" class="empty-row">Akses ditolak. Pastikan email login sama dengan di Firestore Rules.</td></tr>`;
+      });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginScreen.hidden = true;
+        dashboard.hidden = false;
+        if (!unsubscribeSnapshot) startListener();
+      } else {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        allMessages = [];
+        dashboard.hidden = true;
+        loginScreen.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

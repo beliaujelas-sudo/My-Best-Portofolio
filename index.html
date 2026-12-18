@@ -609,6 +609,20 @@
                 Terbuka untuk kolaborasi, diskusi fotografi smartphone, pendidikan matematika, penelitian,
                 proyek kreatif lainnya, atau sekedar ingin menyapa?
               </p>
+              <button type="button" class="btn-leave-msg" id="openMessageModal">
+              <span class="btn-leave-msg-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-10 6L2 7"/>
+                </svg>
+              </span>
+              <span class="btn-leave-msg-text">Leave a Message</span>
+              <span class="btn-leave-msg-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </button>
             </div>
 
             <div class="kontak-card-v2">
@@ -680,5 +694,100 @@
   </main>
 
   <script src="js/main.js"></script>
+
+
+  <!-- ================= MODAL KIRIM PESAN (PANEL B & C) ================= -->
+  <div class="msg-modal-overlay" id="messageModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+    <div class="msg-modal-card">
+      <button type="button" class="msg-modal-close" id="closeMessageModal" aria-label="Tutup">&times;</button>
+
+      <!-- Panel B: Formulir Pesan -->
+      <div id="msgFormView">
+        <div class="msg-modal-head">
+          <span class="msg-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-10 6L2 7"/>
+            </svg>
+          </span>
+          <h3 id="msgModalTitle">Kirim Pesan</h3>
+          <p>Punya saran, kritik, ide, atau ajakan kolaborasi? Tulis di sini, ya!</p>
+        </div>
+
+        <form id="contactMessageForm" class="msg-form">
+          <div class="msg-field">
+            <span class="msg-field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c1.5-4 14.5-4 16 0"/>
+              </svg>
+            </span>
+            <input type="text" id="msgNama" maxlength="60" placeholder="Nama (opsional, boleh anonim)" autocomplete="off" />
+          </div>
+
+          <div class="msg-field">
+            <span class="msg-field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/>
+                <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+              </svg>
+            </span>
+            <select id="msgKategori" required>
+              <option value="" disabled selected>Kategori Pesan</option>
+              <option value="Saran">Saran</option>
+              <option value="Kritik">Kritik</option>
+              <option value="Kolaborasi">Kolaborasi</option>
+              <option value="Sapaan">Sapaan</option>
+            </select>
+            <span class="msg-select-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="msg-field msg-field--textarea">
+            <span class="msg-field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <textarea id="msgPesan" rows="4" maxlength="2000" required placeholder="Tulis pesanmu di sini..."></textarea>
+          </div>
+
+          <p class="msg-error" id="msgError" role="alert"></p>
+
+          <button type="submit" class="msg-submit-btn" id="msgSubmitBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+            </svg>
+            <span>Kirim Pesan</span>
+          </button>
+
+          <p class="msg-privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Pesan ini bersifat privat. Hanya akan dibaca oleh pemilik website.
+          </p>
+        </form>
+      </div>
+
+      <!-- Panel C: Notifikasi Sukses -->
+      <div id="msgSuccessView" class="msg-success-view" hidden>
+        <span class="msg-success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+        </span>
+        <h3>Pesan Berhasil Dikirim!</h3>
+        <p>Terima kasih sudah meluangkan waktu untuk memberikan pesan. Pesanmu telah diterima secara privat.</p>
+        <button type="button" class="msg-success-close-btn" id="successCloseBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/pesan.js"></script>
+
 </body>
 </html>
