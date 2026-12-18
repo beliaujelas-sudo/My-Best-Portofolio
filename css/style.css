@@ -2458,3 +2458,22 @@ body::before {
     margin-right: auto;
   }
 }
+
+
+
+body,
+h1, h2, h3, h4,
+.section-heading-lg,
+.section-heading-md,
+.profil-title,
+.edu-school-v2,
+.kontak-name,
+button, input, select, textarea {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+/* Pastikan teks raksasa Hero & Welcome tetap memakai Anton */
+.hero-giant-text,
+.welcome-giant {
+  font-family: "Anton", Impact, sans-serif;
+}
