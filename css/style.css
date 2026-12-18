@@ -2438,6 +2438,8 @@ body::before {
 
 /* Menyamakan tombol Leave a Message dengan gaya .btn-split */
 .btn-split--msg {
+  position: relative;
+  z-index: 5;
   margin-top: 28px;
   border: none;
   font-family: var(--font-sans);
