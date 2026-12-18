@@ -1985,14 +1985,14 @@ body,
   font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 0 18px rgba(4, 152, 180, 0.35);
+  box-shadow: 0 0 18px rgba(1, 15, 17, 0.35);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.25s ease;
 }
 
 .btn-leave-msg:hover {
   transform: scale(1.05);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), 0 0 22px rgba(78, 198, 224, 0.55);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 0, 0, 0.55);
 }
 
 .btn-leave-msg:active {
@@ -2430,4 +2430,29 @@ body::before {
 .flower-icon,
 .sparkle-asterisk {
   will-change: transform;
+}
+
+
+
+
+
+/* Menyamakan tombol Leave a Message dengan gaya .btn-split */
+.btn-split--msg {
+  margin-top: 28px;
+  border: none;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.btn-split--msg .btn-split-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .btn-split--msg {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
