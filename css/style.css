@@ -2377,3 +2377,57 @@ body,
   border-color: #FFFFFF;
   transform: scale(1.08);
 }
+
+
+
+
+
+/* =========================================================
+   OPTIMASI PERFORMA SCROLL (RINGAN & MULUS)
+   ========================================================= */
+
+/* 1. Pindahkan gradasi latar ke layer GPU terpisah (tanpa repaint saat scroll) */
+body {
+  background: #032E52;
+  background-attachment: scroll;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #000B33 0%, #032E52 52%, #046880 100%);
+  transform: translateZ(0);
+}
+
+/* 2. Matikan blur berat di kartu-kartu besar yang ikut di-scroll */
+.tentang-frame,
+.edu-card-v2,
+.karya-card,
+.kontak-card-v2,
+.admin-shortcut {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Sedikit pekatkan warna gelap transparan agar tetap kontras & elegan */
+.tentang-frame,
+.edu-card-v2,
+.karya-card {
+  background: rgba(2, 20, 48, 0.72);
+}
+
+/* 3. Ringankan bulatan kursor (hapus mix-blend-mode yang berat) */
+.cursor-follower {
+  mix-blend-mode: normal;
+  will-change: transform;
+}
+
+/* 4. Pindahkan animasi putar & marquee ke GPU */
+.marquee-track,
+.flower-icon,
+.sparkle-asterisk {
+  will-change: transform;
+}
