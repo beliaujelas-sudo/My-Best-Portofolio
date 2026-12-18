@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-/* === C. ID CARD INTERAKTIF (RESPONSIF 1:1 SAAT DITARIK + AYUNAN HALUS) === */
+/* === C. ID CARD INTERAKTIF (RINGAN: BERHENTI SAAT KARTU DIAM) === */
   const idCard = document.getElementById("idCard");
   const idCardStage = document.getElementById("idCardStage");
   const lanyardStrap = document.getElementById("lanyardStrap");
@@ -71,20 +71,23 @@ document.addEventListener("DOMContentLoaded", () => {
     let px = 0, py = 0;
     let vx = 0, vy = 0;
     let tilt = 0;
+    let rafId = null;
+    let cachedAx = idCardStage.clientWidth / 2;
 
-// Pastikan ujung tali membulat agar tidak ada sudut tajam saat miring
     lanyardStrap.setAttribute("stroke-linecap", "round");
     lanyardHighlight.setAttribute("stroke-linecap", "round");
 
-    function updateVisual(x, y, angleDeg) {
-      const rect = idCardStage.getBoundingClientRect();
-      const ax = rect.width / 2;
-      const ex = ax + x;
-      const ey = 138 + y; // Masuk lebih dalam ke belakang pengait besi
+    window.addEventListener("resize", () => {
+      cachedAx = idCardStage.clientWidth / 2;
+      updateVisual(px, py, tilt);
+    });
 
+    function updateVisual(x, y, angleDeg) {
+      const ax = cachedAx;
+      const ex = ax + x;
+      const ey = 138 + y;
       const ctrlX = ax + x * 0.32;
       const ctrlY = Math.max(20, ey * 0.48);
-      // Mulai dari y = -18 (di atas garis bingkai) supaya saat ditarik miring tidak ada celah terpotong
       const d = `M ${ax} -18 Q ${ctrlX} ${ctrlY} ${ex} ${ey}`;
 
       lanyardStrap.setAttribute("d", d);
@@ -94,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function loop() {
       if (!dragging) {
-        // Ayunan pegas lembut saat kartu dilepas
         const stiffness = 0.065;
         const damping = 0.86;
         vx = (vx - px * stiffness) * damping;
@@ -103,12 +105,30 @@ document.addEventListener("DOMContentLoaded", () => {
         py += vy;
       }
 
-      // Kemiringan kartu mengikuti sudut alami tali lanyard (searah tarikan)
       const strapAngle = -Math.atan2(px, Math.max(80, 128 + py)) * (180 / Math.PI) * 0.55;
       tilt += (strapAngle - tilt) * 0.25;
 
+      // Hentikan animasi otomatis saat kartu sudah benar-benar diam
+      if (
+        !dragging &&
+        Math.abs(px) < 0.08 &&
+        Math.abs(py) < 0.08 &&
+        Math.abs(vx) < 0.08 &&
+        Math.abs(vy) < 0.08 &&
+        Math.abs(tilt) < 0.08
+      ) {
+        px = 0; py = 0; vx = 0; vy = 0; tilt = 0;
+        updateVisual(0, 0, 0);
+        rafId = null;
+        return;
+      }
+
       updateVisual(px, py, tilt);
-      requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function wakeLoop() {
+      if (rafId === null) rafId = requestAnimationFrame(loop);
     }
 
     idCard.addEventListener("pointerdown", (e) => {
@@ -118,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
       startX = e.clientX - px;
       startY = e.clientY - py;
       idCard.setPointerCapture(e.pointerId);
+      wakeLoop();
     });
 
     window.addEventListener("pointermove", (e) => {
@@ -128,31 +149,38 @@ document.addEventListener("DOMContentLoaded", () => {
       vy = nextY - py;
       px = nextX;
       py = nextY;
+      wakeLoop();
     });
 
     window.addEventListener("pointerup", () => {
       dragging = false;
+      wakeLoop();
     });
 
     window.addEventListener("pointercancel", () => {
       dragging = false;
+      wakeLoop();
     });
 
-    requestAnimationFrame(loop);
+    // Gambar posisi awal sekali saja saat halaman dibuka
+    updateVisual(0, 0, 0);
   }
 
-/* === D. GARIS TIMELINE & BULATAN MUNCUL SAAT DISENTUH GARIS === */
+/* === D. GARIS TIMELINE & BULATAN (DIHALUSKAN DENGAN rAF) === */
   const eduTimeline = document.getElementById("eduTimeline");
   const eduCenterLine = document.getElementById("eduCenterLine");
   const eduNodes = document.querySelectorAll(".edu-node");
 
   if (eduTimeline && eduCenterLine) {
+    let ticking = false;
+
     const updateLine = () => {
+      ticking = false;
       const r = eduTimeline.getBoundingClientRect();
       const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.72 - r.top) / r.height));
       eduCenterLine.style.height = `${progress * 100}%`;
 
-      const lineBottom = eduCenterLine.getBoundingClientRect().bottom;
+      const lineBottom = r.top + r.height * progress;
       eduNodes.forEach((node) => {
         const nodeRect = node.getBoundingClientRect();
         const nodeCenter = nodeRect.top + nodeRect.height / 2;
@@ -160,26 +188,16 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     };
 
-    window.addEventListener("scroll", updateLine, { passive: true });
-    window.addEventListener("resize", updateLine);
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateLine);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     updateLine();
-  }
-  
-  const navToggle = document.querySelector(".nav-toggle");
-  const navLinks = document.querySelector(".nav-links");
-
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
   }
 
   /* =========================================================
