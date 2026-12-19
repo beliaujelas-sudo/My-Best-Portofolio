@@ -233,14 +233,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // Tutup menu otomatis saat klik di mana saja selain tombol garis tiga & isi menu
-    document.addEventListener("click", (e) => {
+      // Tutup menu otomatis saat klik di mana saja selain tombol garis tiga & isi menu
+     document.addEventListener("click", (e) => {
       if (
         navLinks.classList.contains("open") &&
         !navLinks.contains(e.target) &&
@@ -249,7 +243,15 @@ document.addEventListener("DOMContentLoaded", () => {
         navLinks.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
       }
+     });
+
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
     });
+
+    
 
 
   }
