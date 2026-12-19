@@ -29,6 +29,27 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.add("hero-ready");
       }, 2400);
     }, 2500);
+  } const savedScrollY = sessionStorage.getItem("lastScrollY");
+  sessionStorage.removeItem("lastScrollY");
+
+  // Simpan posisi scroll terakhir saat klik pintasan gembok ke inbox.html
+  document.querySelectorAll('a[href="inbox.html"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      sessionStorage.setItem("lastScrollY", String(window.scrollY));
+    });
+  });
+
+  if (loadingScreen && welcomeScreen && !shouldSkipIntro) {
+    window.scrollTo(0, 0);
+    setTimeout(() => {
+      loadingScreen.classList.add("is-hidden");
+      welcomeScreen.classList.add("is-active");
+      setTimeout(() => {
+        welcomeScreen.classList.add("is-hidden");
+        document.body.classList.remove("intro-locked");
+        document.body.classList.add("hero-ready");
+      }, 2400);
+    }, 2500);
   } else {
     document.documentElement.style.scrollBehavior = "auto";
     if (loadingScreen) loadingScreen.style.display = "none";
@@ -36,7 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.remove("intro-locked");
     document.body.classList.add("hero-ready");
 
-    if (window.location.hash) {
+    if (savedScrollY !== null) {
+      window.scrollTo(0, Number(savedScrollY));
+    } else if (window.location.hash) {
       const target = document.querySelector(window.location.hash);
       if (target) target.scrollIntoView({ behavior: "auto" });
     }

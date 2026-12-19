@@ -738,6 +738,16 @@
         loginScreen.hidden = false;
       }
     });
+
+
+    // Lewati Loading Screen saat kembali ke portofolio
+    document.querySelectorAll('a[href^="index.html"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        sessionStorage.setItem("skipIntroOnce", "true");
+      });
+    });
+
+    
   </script>
 </body>
 </html>
