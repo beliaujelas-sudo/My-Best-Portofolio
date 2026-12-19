@@ -298,6 +298,7 @@
     .cat-Kolaborasi { background: rgba(217, 119, 6, 0.25); color: #FCD34D; border: 1px solid rgba(252, 211, 77, 0.35); }
     .cat-Kritik { background: rgba(225, 29, 72, 0.24); color: #FDA4AF; border: 1px solid rgba(253, 164, 175, 0.35); }
     .cat-Sapaan { background: rgba(20, 184, 166, 0.24); color: #5EEAD4; border: 1px solid rgba(94, 234, 212, 0.35); }
+    .cat-Lainnya { background: rgba(148, 163, 184, 0.24); color: #E2E8F0; border: 1px solid rgba(203, 213, 225, 0.35); }
 
     .col-snippet {
       max-width: 320px;
@@ -426,6 +427,7 @@
           <button class="sb-btn" data-filter="Kritik"><span>Kritik</span></button>
           <button class="sb-btn" data-filter="Kolaborasi"><span>Kolaborasi</span></button>
           <button class="sb-btn" data-filter="Sapaan"><span>Sapaan</span></button>
+          <button class="sb-btn" data-filter="Lainnya"><span>Lainnya</span></button>
         </div>
       </nav>
 
@@ -591,7 +593,7 @@
       const keyword = (searchInput.value || "").trim().toLowerCase();
       const filtered = allMessages.filter((m) => {
         if (activeFilter === "unread" && m.dibaca) return false;
-        if (["Saran", "Kritik", "Kolaborasi", "Sapaan"].includes(activeFilter) && m.kategori !== activeFilter) {
+        if (["Saran", "Kritik", "Kolaborasi", "Sapaan", "Lainnya"].includes(activeFilter) && m.kategori !== activeFilter) {
           return false;
         }
         if (keyword) {
