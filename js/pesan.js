@@ -65,6 +65,24 @@ form?.addEventListener("submit", async (e) => {
     return;
   }
 
+  // 1. Anti-bot Honeypot (harus di ATAS sebelum kirim ke Firebase)
+  const trapField = document.getElementById("msgWebsite");
+  if (trapField && trapField.value.trim() !== "") {
+    form.reset();
+    formView.hidden = true;
+    successView.hidden = false;
+    return;
+  }
+
+  // 2. Cooldown 30 detik (harus di ATAS sebelum kirim ke Firebase)
+  const COOLDOWN_MS = 30 * 1000;
+  const lastSent = Number(localStorage.getItem("lastMsgSentAt") || 0);
+  const waitMs = COOLDOWN_MS - (Date.now() - lastSent);
+  if (waitMs > 0) {
+    errorEl.textContent = `Tunggu ${Math.ceil(waitMs / 1000)} detik sebelum mengirim pesan lagi.`;
+    return;
+  }
+
   submitBtn.disabled = true;
   const originalText = submitBtn.querySelector("span").textContent;
   submitBtn.querySelector("span").textContent = "Mengirim...";
@@ -90,25 +108,4 @@ form?.addEventListener("submit", async (e) => {
     submitBtn.disabled = false;
     submitBtn.querySelector("span").textContent = originalText;
   }
-
-
-  // 1. Anti-bot Honeypot: jika kolom tersembunyi terisi, berarti bot
-  const trapField = document.getElementById("msgWebsite");
-  if (trapField && trapField.value.trim() !== "") {
-    form.reset();
-    formView.hidden = true;
-    successView.hidden = false;
-    return;
-  }
-
-  // 2. Cooldown 30 detik agar tidak bisa spam beruntun
-  const COOLDOWN_MS = 30 * 1000;
-  const lastSent = Number(localStorage.getItem("lastMsgSentAt") || 0);
-  const waitMs = COOLDOWN_MS - (Date.now() - lastSent);
-  if (waitMs > 0) {
-    errorEl.textContent = `Tunggu ${Math.ceil(waitMs / 1000)} detik sebelum mengirim pesan lagi.`;
-    return;
-  }
-
-
 });
