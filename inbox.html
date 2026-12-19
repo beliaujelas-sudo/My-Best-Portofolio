@@ -97,13 +97,43 @@
 
     .login-btn:hover { opacity: 0.94; }
     .login-err { min-height: 18px; font-size: 0.82rem; color: #FCA5A5; margin: 6px 0 2px; }
-    .caps-warning {
-      font-size: 0.8rem;
-      color: #FCD34D;
-      margin: -4px 0 8px;
-      text-align: left;
-      padding-left: 16px;
+    .pass-wrap {
+      position: relative;
+      width: 100%;
     }
+
+    .login-card .caps-warning {
+      position: absolute;
+      top: calc(100% - 4px);
+      left: 16px;
+      z-index: 20;
+      margin: 0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #061D42 0%, #053A5E 100%);
+      border: 1.4px solid #7EC8F8;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    /* Segitiga kecil penunjuk ke kolom password */
+    .login-card .caps-warning::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 18px;
+      width: 12px;
+      height: 12px;
+      background: #061D42;
+      border-top: 1.4px solid #7EC8F8;
+      border-left: 1.4px solid #7EC8F8;
+      transform: rotate(45deg);
+    }
+    
     .back-home { display: inline-block; margin-top: 18px; font-size: 0.85rem; color: var(--muted); text-decoration: none; }
     .back-home:hover { color: #FFFFFF; text-decoration: underline; }
 
@@ -399,8 +429,10 @@
       <h1>Private Inbox Login</h1>
       <p>Khusus pemilik website portofolio Kamrillah. S</p>
       <input type="email" id="loginEmail" class="login-field" placeholder="Email Admin" required autocomplete="username" />
-      <input type="password" id="loginPass" class="login-field" placeholder="Password" required autocomplete="current-password" />
-      <p id="capsWarning" class="caps-warning" hidden>Caps Lock sedang aktif</p>
+      <div class="pass-wrap">
+        <input type="password" id="loginPass" class="login-field" placeholder="Password" required autocomplete="current-password" />
+        <p id="capsWarning" class="caps-warning" hidden>Caps Lock sedang aktif</p>
+      </div>
       <p id="loginErr" class="login-err" role="alert"></p>
       <button type="submit" id="loginBtn" class="login-btn">Masuk ke Dashboard</button>
       <a href="index.html" class="back-home">&larr; Kembali ke Portofolio</a>
@@ -544,22 +576,33 @@
     const loginScreen = document.getElementById("loginScreen");
     const dashboard = document.getElementById("dashboard");
     const loginForm = document.getElementById("loginForm");
-    const loginForm = document.getElementById("loginForm");
     const loginPass = document.getElementById("loginPass");
     const capsWarning = document.getElementById("capsWarning");
+    let capsActive = false;
 
-    function checkCapsLock(e) {
+    function updateCapsUI() {
       if (!capsWarning) return;
-      capsWarning.hidden = !(e.getModifierState && e.getModifierState("CapsLock"));
+      const isFocused = document.activeElement === loginPass;
+      capsWarning.hidden = !(isFocused && capsActive);
     }
 
-    loginPass?.addEventListener("keydown", checkCapsLock);
-    loginPass?.addEventListener("keyup", checkCapsLock);
+    function checkCapsLock(e) {
+      if (typeof e.getModifierState === "function") {
+        capsActive = e.getModifierState("CapsLock");
+        updateCapsUI();
+      }
+    }
+
+    // Deteksi sejak klik kolom password atau interaksi keyboard di halaman login
+    loginPass?.addEventListener("mousedown", checkCapsLock);
+    loginPass?.addEventListener("focus", updateCapsUI);
     loginPass?.addEventListener("blur", () => {
       if (capsWarning) capsWarning.hidden = true;
     });
-    
-    const loginErr = document.getElementById("loginErr");
+    document.addEventListener("keydown", checkCapsLock);
+    document.addEventListener("keyup", checkCapsLock);
+
+
     const loginErr = document.getElementById("loginErr");
     const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
