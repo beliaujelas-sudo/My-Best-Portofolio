@@ -179,7 +179,6 @@
     if (isTranslating) return;
     isTranslating = true;
 
-    // Putuskan observer dulu agar perubahan teks tidak memicu loop
     if (observer) observer.disconnect();
 
     try {
@@ -250,17 +249,93 @@
       });
     } finally {
       if (observer) {
-        observer.takeRecords(); // buang antrean mutasi agar tidak terpancing ulang
+        observer.takeRecords();
         startObserver();
       }
       isTranslating = false;
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    function init() {
+  function injectStyles() {
+    if (document.getElementById("langToggleStyles")) return;
+    const style = document.createElement("style");
+    style.id = "langToggleStyles";
+    style.textContent = `
+      .lang-toggle-float {
+        position: fixed;
+        left: 18px;
+        bottom: 18px;
+        z-index: 960;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 4px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, rgba(0, 14, 58, 0.88) 0%, rgba(4, 96, 118, 0.88) 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      }
+      .lang-toggle-float button {
+        border: none;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.72);
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 5px 11px;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .lang-toggle-float button:hover {
+        color: #FFFFFF;
+      }
+      .lang-toggle-float button.is-active {
+        background: #B2C2D2;
+        color: #000B33;
+      }
+      @media (max-width: 720px) {
+        .lang-toggle-float {
+          left: 12px;
+          bottom: 12px;
+        }
+        .lang-toggle-float button {
+          font-size: 0.72rem;
+          padding: 5px 9px;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function createToggle() {
+    if (document.getElementById("langToggleFloat")) return;
+    const wrap = document.createElement("div");
+    wrap.id = "langToggleFloat";
+    wrap.className = "lang-toggle-float";
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "Language Switcher");
+    wrap.innerHTML = `
+      <button type="button" data-lang="id">ID</button>
+      <button type="button" data-lang="en">EN</button>
+    `;
+
+    wrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-lang]");
+      if (!btn) return;
+      const nextLang = btn.dataset.lang;
+      localStorage.setItem(STORAGE_KEY, nextLang);
+      applyLanguage(nextLang);
+    });
+
+    document.body.appendChild(wrap);
+  }
+
+  function init() {
     injectStyles();
     createToggle();
 
@@ -271,6 +346,11 @@
     });
 
     applyLanguage(getSavedLang());
-   }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();
