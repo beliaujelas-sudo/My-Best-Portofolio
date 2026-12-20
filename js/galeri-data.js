@@ -93,12 +93,6 @@ const GALERI_DATA = {
       }
 
       ,{
-        src: "assets/img/galeri/street/S-6.jpg",
-        judul: "...",
-        keterangan: "..."
-      }
-
-      ,{
         src: "assets/img/galeri/street/S-7.jpg",
         judul: "...",
         keterangan: "..."
