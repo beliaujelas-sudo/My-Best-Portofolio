@@ -18,7 +18,7 @@ const GALERI_DATA = {
       "Koleksi foto langit malam, hamparan bintang, dan galaksi Bima Sakti yang diabadikan menggunakan kamera smartphone.",
     fotos: [
       {
-        src: "assets/img/galeri/cover-astro.jpg",
+        src: "assets/img/galeri/astro/A-0.jpg",
         judul: "Milky Way di Langit Kolaka",
         keterangan: "Long exposure smartphone — Astrophotography"
       }
@@ -43,7 +43,7 @@ const GALERI_DATA = {
       "Menangkap ketenangan alam terbuka, detail flora, serta cahaya alami dalam komposisi sederhana.",
     fotos: [
       {
-        src: "assets/img/galeri/cover-nature.jpg",
+        src: "assets/img/galeri/nature/N-0.jpg",
         judul: "Bunga Celosia di Lahan Terbuka",
         keterangan: "Natural light — Mobile Photography"
       }
@@ -63,7 +63,7 @@ const GALERI_DATA = {
       "Rekaman dinamika jalanan, gerak kendaraan, dan momen spontan kehidupan ruang publik.",
     fotos: [
       {
-        src: "assets/img/galeri/cover-street.jpg",
+        src: "assets/img/galeri/street/S-0.jpg",
         judul: "Senja di Sudut Jalan",
         keterangan: "Panning shot — Street Photography"
       }
@@ -126,7 +126,7 @@ const GALERI_DATA = {
       "Karya monokrom yang menonjolkan permainan kontras, bayangan, tekstur, dan emosi tanpa distraksi warna.",
     fotos: [
       {
-        src: "assets/img/galeri/cover-bw.jpg",
+        src: "assets/img/galeri/bw/B-0.jpg",
         judul: "Genggaman dalam Monokrom",
         keterangan: "Black & White — Mobile Photography"
       }
@@ -200,7 +200,7 @@ const GALERI_DATA = {
       "Kumpulan bidikan eksperimental dan objek-objek tak terduga sehari-hari yang menarik perhatian secara spontan.",
     fotos: [
       {
-        src: "assets/img/galeri/cover-random.jpg",
+        src: "assets/img/galeri/random/R-0.jpg",
         judul: "Detail Iris & Cahaya",
         keterangan: "Macro / Close-up — Smartphone"
       }
@@ -391,17 +391,399 @@ const GALERI_DATA = {
     deskripsi:
       "Perpaduan bidikan visual spontan sehari-hari dengan sentuhan tipografi kreatif yang memperkuat suasana dan cerita foto.",
     fotos: [
-      {
-        src: "assets/img/galeri/cover-typo.jpg",
-        judul: "Judul Foto Pertama",
-        keterangan: "Typography — Mobile Photography"
-      }
+      
+
       // Tambahkan foto Typo-Photography baru di sini:
-      // ,{
-      //   src: "assets/img/galeri/typo/foto-2.jpg",
-      //   judul: "Judul Foto",
-      //   keterangan: "Keterangan singkat"
-      // }
+      ,{
+         src: "assets/img/galeri/typo/T-65.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-64.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-63.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-62.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-61.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-60.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-59.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-58.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-57.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-56.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-55.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-54.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-53.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-52.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-51.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-50.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+       
+       ,{
+         src: "assets/img/galeri/typo/T-49.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-48.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-47.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-46.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-45.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-44.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-43.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-42.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-41.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-40.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-39.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-38.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-37.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-36.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-35.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-34.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-33.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-32.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-31.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-30.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-29.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-28.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-27.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-26.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-25.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-24.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-23.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-22.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-21.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-20.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-19.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-18.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-17.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-16.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-15.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-14.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-13.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-12.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-11.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-10.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-9.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-8.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-7.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-6.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-5.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-4.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-3.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-2.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
+       ,{
+         src: "assets/img/galeri/typo/T-1.jpg",
+         judul: "Judul Foto",
+         keterangan: "Keterangan singkat"
+       }
+
     ]
   }
   
