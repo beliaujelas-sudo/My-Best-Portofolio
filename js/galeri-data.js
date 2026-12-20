@@ -73,6 +73,55 @@ const GALERI_DATA = {
         judul: "Rutinitas yang Terlewatkan",
         keterangan: "Panning shot — Street Photography"
       }
+
+      ,{
+        src: "assets/img/galeri/street/S-3.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/street/S-4.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/street/S-5.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/street/S-6.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/street/S-7.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/street/S-8.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/street/S-9.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/street/S-11.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
       // Tambahkan foto Street Photography baru di sini
     ]
   },
@@ -93,6 +142,60 @@ const GALERI_DATA = {
         judul: "Genggaman dalam Monokrom",
         keterangan: "Black & White — Mobile Photography"
       }
+
+      ,{
+        src: "assets/img/galeri/bw/B-2.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-3.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-6.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-8.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-10.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-11.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-12.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-13.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      ,{
+        src: "assets/img/galeri/bw/B-14.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
       // Tambahkan foto B&W Photography baru di sini
     ]
   },
@@ -112,6 +215,178 @@ const GALERI_DATA = {
         src: "assets/img/galeri/random/R-1.jpg",
         judul: "Terjebak Hujan",
         keterangan: "Wide — Smartphone"
+      }
+
+      ,{
+        src: "assets/img/galeri/random/R-3.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-4.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-5.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-6.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-7.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-8.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-9.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-14.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-15.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-17.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-18.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-19.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-20.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-21.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-22.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-23.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-24.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      
+      ,{
+        src: "assets/img/galeri/random/R-25.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-26.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-27.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-31.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-32.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      
+      ,{
+        src: "assets/img/galeri/random/R-33.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-34.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-35.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-36.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-37.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+
+      
+      ,{
+        src: "assets/img/galeri/random/R-38.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      ,{
+        src: "assets/img/galeri/random/R-39.jpg",
+        judul: "...",
+        keterangan: "..."
+      }
+      
+      ,{
+        src: "assets/img/galeri/random/R-40.jpg",
+        judul: "...",
+        keterangan: "..."
       }
       // Tambahkan foto Random Photography baru di sini
     ]
