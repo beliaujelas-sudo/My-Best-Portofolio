@@ -2,6 +2,10 @@
    VARIABEL DESAIN & RESET
    ========================================================= */
 :root {
+  :root {
+  color-scheme: only dark;
+  /* ...variabel warna lainnya biarkan tetap sama... */
+ }
   --bg-dark: #0A1320;
   --bg-darker: #070E18;
   --nav-bg: #173452;
@@ -492,22 +496,20 @@ a {
 
 .hero-portrait-wrap {
   position: absolute;
-  bottom: -95px; /* Turunkan agar bagian bawah jaket masuk ke belakang pita */
+  bottom: -95px;
   left: 50%;
   transform: translateX(-50%);
   width: clamp(230px, 28vw, 350px);
   z-index: 2;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
 }
 
 .hero-portrait {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.5));
-  /* Efek memudar transparan di 20% bagian paling bawah foto */
-  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
 }
 
 .hero-caption-bottom {
