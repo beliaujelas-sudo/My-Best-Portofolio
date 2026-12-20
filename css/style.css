@@ -2,10 +2,8 @@
    VARIABEL DESAIN & RESET
    ========================================================= */
 :root {
-  :root {
   color-scheme: only dark;
   /* ...variabel warna lainnya biarkan tetap sama... */
- }
   --bg-dark: #0A1320;
   --bg-darker: #070E18;
   --nav-bg: #173452;
