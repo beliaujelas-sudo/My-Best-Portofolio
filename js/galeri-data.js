@@ -384,5 +384,25 @@ const GALERI_DATA = {
       }
       // Tambahkan foto Random Photography baru di sini
     ]
+  },
+
+  typo: {
+    judul: "Typo-Photography",
+    deskripsi:
+      "Perpaduan bidikan visual spontan sehari-hari dengan sentuhan tipografi kreatif yang memperkuat suasana dan cerita foto.",
+    fotos: [
+      {
+        src: "assets/img/galeri/cover-typo.jpg",
+        judul: "Judul Foto Pertama",
+        keterangan: "Typography — Mobile Photography"
+      }
+      // Tambahkan foto Typo-Photography baru di sini:
+      // ,{
+      //   src: "assets/img/galeri/typo/foto-2.jpg",
+      //   judul: "Judul Foto",
+      //   keterangan: "Keterangan singkat"
+      // }
+    ]
   }
+  
 };
